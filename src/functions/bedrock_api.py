@@ -64,8 +64,17 @@ def lambda_handler(event, context):
             body = event
 
         prompt = body.get("prompt", "")
+        
+        # Handle anomaly_data format
+        if not prompt and "anomaly_data" in body:
+            anomaly = body["anomaly_data"]
+            device_label = anomaly.get("device", {}).get("label", "Unknown device")
+            type_details = anomaly.get("type", {}).get("details", {})
+            
+            prompt = f"Analyze this anomaly: Device '{device_label}' {type_details.get('thresholdType', 'anomaly')} {type_details.get('measuredValue', 'threshold')} of {type_details.get('threshold', 'N/A')} {type_details.get('unit', '')} with a value of {type_details.get('Value', 'N/A')} {type_details.get('unit', '')} at {type_details.get('detectedAt', 'unknown time')}"
+        
         if not prompt:
-            return {"statusCode": 400, "body": "Missing 'prompt' in the input."}
+            return {"statusCode": 400, "body": "Missing 'prompt' or 'anomaly_data' in the input."}
 
         invoker = AgentInvoker()
         result = invoker.invoke_agent(prompt)
