@@ -3,7 +3,6 @@ def lambda_handler(event, context):
     import boto3
 #comment
     bedrock_client = boto3.client("bedrock-agent")
-  #comment
     agent_name = "rag-bedrock-agent-v10"
     model_id = os.environ["MODEL_ID"]
     agent_role_arn = os.environ["AGENT_ROLE_ARN"]
