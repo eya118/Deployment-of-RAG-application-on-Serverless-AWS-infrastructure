@@ -9,7 +9,7 @@ Parameters:
     Type: String
     Description: "The collection name to create for storing vector embeddings"
     ConstraintDescription: "Must be a valid name for Amazon OpenSearch Service Collection."
-    Default: "examplecollection"
+    Default: "wattnowcollection"
   AmazonOpenSearchIndexName:
     Type: String
     Description: "The index name to store vector embeddings"
@@ -35,7 +35,7 @@ Resources:
     Properties:
       ServiceToken: !GetAtt IndexCreationLambdaFunction.Arn
       AOSSIndexName: !Ref AmazonOpenSearchIndexName
-      AOSSHost:  !Sub '${ExampleCollection.CollectionEndpoint}'
+      AOSSHost:  !Sub '${WattnowCollection.CollectionEndpoint}'
 
   IndexCreationLambdaExecutionRole:
     Type: AWS::IAM::Role
@@ -191,7 +191,7 @@ Resources:
       Description: Network policy for example collections
       Policy: !Sub '[{"Rules":[{"ResourceType":"collection","Resource":["collection/${AmazonOpenSearchCollectionName}"]}, {"ResourceType":"dashboard","Resource":["collection/${AmazonOpenSearchCollectionName}"]}],"AllowFromPublic":true}]'
 
-  ExampleCollection:
+  WattnowCollection:
     Type: AWS::OpenSearchServerless::Collection
     Properties:
       Name: !Ref AmazonOpenSearchCollectionName
@@ -228,7 +228,7 @@ Outputs:
 
 
   DashboardURL:
-    Value: !GetAtt ExampleCollection.DashboardEndpoint
+    Value: !GetAtt WattnowCollection.DashboardEndpoint
     Export:
       Name: !Sub "${AWS::StackName}-dashboardurl"
 
@@ -238,7 +238,7 @@ Outputs:
       Name: !Sub "${AWS::StackName}-documentingestionlambdaexecutionrole"
 
   CollectionARN:
-    Value: !GetAtt ExampleCollection.Arn
+    Value: !GetAtt WattnowCollection.Arn
     Description: Collection ARN for the created collection
     Export:
       Name: !Sub "${AWS::StackName}-collectionarn"
