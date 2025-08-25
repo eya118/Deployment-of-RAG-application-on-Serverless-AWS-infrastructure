@@ -44,9 +44,9 @@ phases:
           --no-fail-on-empty-changeset \
           --parameter-overrides \
             EnvironmentName=dev \
-            KnowledgeBaseName=knowledgebase-rag \
+            KnowledgeBaseName=knowledgebase-rag-wattnow \
             KnowledgeBaseDescription="Answer based only on information contained in knowledge base. If the knowledge base does not contain sufficient or relevant information, use your general knowledge and reasoning." \
-            AgentName=bedrock-agent-rag \
+            AgentName=bedrock-agent-rag-wattnow \
             BedrockModelRegion=us-west-2
       - echo "✅ Deployment complete."
 

@@ -31,7 +31,7 @@ phases:
     on-failure: ABORT
     commands:
       - echo " Deploying SAM application..."
-      - STACK_NAME="demo-bedrock-main-stack-test"
+      - STACK_NAME="demo-bedrock-main-stack-wattnow"
       - |
         if sam deploy \
             --template-file src/templates/packaged-template.yaml \
