@@ -14,10 +14,7 @@ def no_op(event, context):
 
 # get aoss_host from os environ
 def get_aoss_host(resource_properties):
-    """
-    Extract and sanitize the AOSS host from resource properties.
-    Example: 'abc123.region.aoss.amazonaws.com'
-    """
+
     if "AOSSHost" not in resource_properties:
         raise Exception("AOSSHost not provided in resource properties")
 
